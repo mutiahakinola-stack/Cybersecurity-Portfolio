@@ -10,23 +10,24 @@ Traffic flows through a defense-in-depth pipeline before reaching any system ser
 ```text
 [Windows Host (127.0.0.1:2222)]
        │  VirtualBox NAT Port Forwarding
-       ▼
-[UFW / nftables Kernel Firewall] ──► Drops all ports except 22/tcp
+       
+[UFW / nftables Kernel Firewall] ── Drops all ports except 22/tcp
        │
-       ▼
-[Fail2Ban (systemd backend)] ────► Bans IPs after 5 failed attempts (1h)
+       
+[Fail2Ban (systemd backend)] ──── Bans IPs after 5 failed attempts (1h)
        │
-       ▼
-[OpenSSH Daemon (Port 22)] ──────► Enforces ed25519 key-only authentication
+       
+[OpenSSH Daemon (Port 22)] ────── Enforces ed25519 key-only authentication
        │
-       ▼
-[Hardened Linux Host] ───────────► sysctl kernel rules + AppArmor + AIDE FIM
+       
+[Hardened Linux Host] ─────────── sysctl kernel rules + AppArmor + AIDE FIM
 
 Lab Environment
 
 Guest OS: Ubuntu Server 26.04 LTS (7.0.0-44-generic)
 Hypervisor: Oracle VirtualBox (NAT networking with 127.0.0.1:2222 -> 10.0.2.15:22 port forwarding)
 Snapshot Strategy: Verified clean baselines saved after each phase (Phase4-Audited-Baseline, Phase5-Kernel-AppArmor-AIDE)
+
 Implementation Phases
 ##Phase 1: Baseline Provisioning & SSH Cryptographic Hardening
 Configured isolated VM networking via VirtualBox NAT port forwarding (2222 -> 22) to prevent unauthenticated LAN exposure.
