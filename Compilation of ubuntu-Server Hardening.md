@@ -38,14 +38,16 @@ KbdInteractiveAuthentication no
 PermitRootLogin no
 PubkeyAuthentication yes
 Verification: Validated active runtime configuration using sudo sshd -T (confirming config reload from disk into RAM) and verified passwordless key login from Windows Terminal.
+
 ##Phase 2: Network Perimeter Hardening (UFW)
 Configured Uncomplicated Firewall (UFW) over the kernel's nftables packet filter with a default-deny ingress policy (deny incoming, allow outgoing).
 Explicitly permitted SSH (22/tcp) prior to enabling the firewall to prevent administrative lockout.
 Verification: Confirmed active ruleset with sudo ufw status verbose and audited listening sockets via sudo ss -tulnp to ensure only sshd (0.0.0.0:22) faces external interfaces while local DNS (127.0.0.53:53) remains bound to loopback.
+
 ##Phase 3: Automated Intrusion Prevention (Fail2Ban)
 Deployed Fail2Ban with a local override file (/etc/fail2ban/jail.local) configured to monitor the systemd journal (backend = systemd).
 Hardened the [sshd] jail with maxretry = 5 and bantime = 1h, integrated directly with nftables to drop malicious traffic at the kernel level.
-Verification: Confirmed active jail status via sudo fail2ban-client status sshd.
+
 ##Phase 4: Security Auditing, Patch Management & Live Ban Testing
 Log Forensics: Audited authentication events via journalctl -u ssh, confirming Accepted publickey sessions and automatic rejection of invalid usernames.
 Patch & Account Integrity: Verified automated security patching via unattended-upgrades, confirmed root is the sole UID 0 account in /etc/passwd, and verified shadow password protections (/etc/shadow).
