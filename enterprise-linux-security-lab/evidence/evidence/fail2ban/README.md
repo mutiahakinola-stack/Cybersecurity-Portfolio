@@ -1,17 +1,18 @@
 
+
 # Phase 3: Fail2Ban — Supporting Evidence
 
 ## 1. Fail2Ban Configuration and Service Activation
 
-![Fail2Ban service status](image%2820261231-084150%29.jpg)
+![Fail2Ban service status](./image%2820261231-084150%29.jpg)
 
 ## 2. SSH Jail and Security Policy Verification
 
-![SSH jail verification](image%2820261231-085720%29.jpg)
+![SSH jail verification](./image%2820261231-085720%29.jpg)
 
 ## 3. Configuration Troubleshooting and Successful Validation
 
-![Fail2Ban troubleshooting](image%2820261231-091200%29.jpg)
+![Fail2Ban troubleshooting](./image%2820261231-091200%29.jpg)
 
 ## Validation Note
 
