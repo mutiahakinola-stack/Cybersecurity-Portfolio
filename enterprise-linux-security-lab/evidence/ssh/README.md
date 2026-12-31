@@ -1,23 +1,26 @@
 Supporting evidence for Phase 1: SSH Security Hardening.
 
-## Supporting Evidence
+# Phase 1: SSH Security Hardening — Evidence
 
-### 1. SSH Configuration and Validation
+Supporting evidence for the implementation and validation
+of SSH security controls.
 
-![SSH configuration](evidence/ssh/01-ssh-configuration.png)
+## 1. SSH Configuration and Validation
 
-### 2. Authentication Testing
+![SSH configuration](image%289%29.jpg)
 
-![Authentication test](evidence/ssh/02-authentication-test.png)
+## 2. Authentication Testing
 
-### 3. Root Login Restriction
+![Authentication test](image%2820261223-104846%29.jpg)
 
-![Root login policy](evidence/ssh/03-root-login-policy.png)
+## 3. Root Login Restriction
 
-### 4. Successful Post-Hardening SSH Login
+![Root login policy](image%2820261223-142514%29.jpg)
 
-![Successful SSH login](evidence/ssh/04-post-hardening-login.png)
+## 4. Successful Post-Hardening SSH Login
 
-### 5. Recovery Snapshot
+![Successful SSH login](image%2820261223-142832%29.jpg)
 
-![Recovery snapshot](evidence/ssh/05-recovery-snapshot.png)
+## 5. Recovery Snapshot
+
+![Recovery snapshot](image%2820261223-143128%29.jpg)
