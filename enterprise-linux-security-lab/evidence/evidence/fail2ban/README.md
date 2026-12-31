@@ -13,7 +13,7 @@
 
 ## 3. Configuration Troubleshooting and Successful Validation
 
-![Fail2Ban troubleshooting](./image%2820261231-091200%29.jpg)
+![Fail2Ban troubleshooting](./image%2820261231-091200%29%20%281%29.jpg)
 
 ## Validation Note
 
