@@ -126,3 +126,8 @@ been documented.
 - Technical troubleshooting
 - Change management
 
+
+## Supporting Evidence
+
+[View SSH hardening screenshots and validation results](evidence/ssh/README.md)
+
