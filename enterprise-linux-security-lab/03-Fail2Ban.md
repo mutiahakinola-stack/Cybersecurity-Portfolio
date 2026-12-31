@@ -182,4 +182,7 @@ blocking legitimate administrative access.
 
 ## Supporting Evidence
 
-[View Fail2Ban configuration and validation screenshots](evidence/fail2ban/README.md)
+
+## Supporting Evidence
+
+[View Fail2Ban configuration and validation screenshots](evidence/evidence/fail2ban/README.md)
