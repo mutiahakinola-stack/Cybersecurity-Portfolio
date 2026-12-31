@@ -1,26 +1,27 @@
 
+
 # Phase 2: UFW Firewall — Supporting Evidence
 
 ## 1. Baseline Firewall and Network Assessment
 
-![Firewall baseline](01-firewall-baseline.jpg)
+![Firewall baseline](image%2820261228-162642%29.jpg)
 
 ## 2. Firewall Activation and SSH Allow Rule
 
-![Firewall activation](02-firewall-activation.jpg)
+![Firewall activation](image%2820261228-163311%29.jpg)
 
 ## 3. Controlled NAT Testing Configuration
 
-![VirtualBox NAT configuration](03-nat-test-configuration.jpg)
+![VirtualBox NAT configuration](image%2820261228-175055%29.jpg)
 
 ## 4. Blocked Network Traffic and Log Analysis
 
-![UFW blocked traffic logs](04-blocked-traffic-logs.jpg)
+![UFW blocked traffic logs](image%2820261228-183248%29.jpg)
 
 ## 5. Successful Authorized SSH Connection
 
-![Authorized SSH login](05-authorized-ssh-login.jpg)
+![Authorized SSH login](image%2820261228-183930%29.jpg)
 
 ## 6. Final Firewall Policy Verification
 
-![Final firewall status](06-final-firewall-status.jpg)
+![Final firewall status](image%2820261228-185756%29.jpg)
