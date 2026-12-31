@@ -31,18 +31,14 @@ troubleshooting, and evidence-based verification.
 - Investigate and interpret security event logs.
 - Develop independent troubleshooting skills.
 
-## Implementation Progress
 
-| Security Control | Status |
-| --- | --- |
-| SSH Security Hardening | Completed |
-| UFW Firewall Hardening | Completed |
-| Fail2Ban Intrusion Prevention | In Progress |
-| User and Privilege Management | Planned |
-| Kernel Hardening | Planned |
-| AppArmor | Planned |
-| AIDE File Integrity Monitoring | Planned |
-| Security Auditing and Documentation | Planned |
+## Implementation Phases
+
+| Phase | Security Control | Status |
+|---|---|---|
+| [Phase 1](01-SSH-Hardening.md) | SSH Security Hardening | Implemented and validated |
+| [Phase 2](02-Firewall-Hardening.md) | UFW Firewall Hardening | Implemented and validated |
+| [Phase 3](03-Fail2Ban.md) | Automated Intrusion Prevention | Configuration verified; enforcement testing pending |
 
 ## Verified Results
 
