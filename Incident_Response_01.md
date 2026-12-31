@@ -1,4 +1,8 @@
 # Incident Response Report: Suspicious Outbound Traffic
+**Classification:** Simulated Incident Response Exercise
+
+This report documents a hypothetical security incident
+investigated as part of my cybersecurity training.
 
 **Ticket Number:** #9901
 **Endpoint:** `DESKTOP-HR404`
