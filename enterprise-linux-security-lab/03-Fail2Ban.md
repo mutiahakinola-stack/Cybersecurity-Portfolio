@@ -301,5 +301,9 @@ These events represent controlled security testing, not an actual external cyber
 - Technical troubleshooting
 - Evidence-based security documentation
 
+## Additional Supporting Evidence
+
+[View Fail2Ban detection, automatic banning, unbanning and SSH recovery screenshots](evidence/evidence/fail2ban/README.md)
+
 **Assessment status: Completed.**
 
