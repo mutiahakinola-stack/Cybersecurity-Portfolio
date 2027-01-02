@@ -303,33 +303,3 @@ These events represent controlled security testing, not an actual external cyber
 
 **Assessment status: Completed.**
 
-## Additional Supporting Evidence
-
-[View Fail2Ban detection, automatic banning, unbanning and SSH recovery screenshots](evidence/evidence/fail2ban/README.md)
-
-## Additional Validation — 2 January 2027
-
-### 4. Runtime Policy Verification
-
-![Runtime policy](image%2820270102-062519%29.jpg)
-
-### 5. SSH Authentication Failure
-
-![SSH failure](image%2820270102-064217%29.jpg)
-
-### 6. Fail2Ban Detection
-
-![Failure detection](image%2820270102-064913%29.jpg)
-
-### 7. Simulated Automatic Ban and Unban
-
-![Simulated ban](image%2820270102-070835%29.jpg)
-
-### 8. Live SSH Connection Disruption
-
-![SSH connection blocked](image%2820270102-073120%29.jpg)
-
-### 10. Successful SSH Access Restoration
-
-![SSH access restored](image%2820270102-075605%29.jpg)
-
