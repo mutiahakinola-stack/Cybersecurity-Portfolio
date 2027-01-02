@@ -186,3 +186,120 @@ blocking legitimate administrative access.
 ## Supporting Evidence
 
 [View Fail2Ban configuration and validation screenshots](evidence/evidence/fail2ban/README.md)
+
+
+## Additional Security Control Validation
+
+**Validation date:** 2 January 2027
+
+Following initial configuration, additional testing was conducted to verify Fail2Ban's detection, automated response and recovery capabilities.
+
+### Runtime Policy Verification
+
+| Parameter | Verified value |
+|---|---|
+| Service status | Active |
+| Active jail | sshd |
+| Monitoring backend | systemd |
+| Maximum failures (maxretry) | 5 |
+| Observation window (findtime) | 600 seconds |
+| Ban duration (bantime) | 600 seconds |
+
+The running configuration was verified using fail2ban-client.
+
+### SSH Authentication Failure Detection
+
+A controlled SSH connection was attempted using a non-existent user account while password authentication remained disabled.
+
+The SSH journal recorded an invalid user authentication event originating from 10.0.2.2.
+
+Fail2Ban subsequently recorded a matching detection event.
+
+Correlation of both log sources confirmed that the SSH jail successfully recognised the authentication failure.
+
+### Simulated Automatic Ban Testing
+
+Repeated failure notifications were generated using the reserved documentation IP address 203.0.113.50.
+
+| Event | Server time (UTC) |
+|---|---|
+| First simulated failure | 06:54:25 |
+| Fifth simulated failure | 06:54:54 |
+| Automatic ban | 06:54:55 |
+| Automatic unban | 07:04:54 |
+
+The observed ban duration was approximately 600 seconds, consistent with the configured policy.
+
+### Live Intrusion Prevention Testing
+
+During further testing, repeated invalid SSH authentication attempts from the Windows host triggered a ban against the VirtualBox NAT source address, 10.0.2.2.
+
+Subsequent SSH connections were disrupted.
+
+| Event | Server time (UTC) |
+|---|---|
+| First qualifying failure in sequence | 07:26:07 |
+| Fifth qualifying failure | 07:26:28 |
+| Automatic ban | 07:26:29 |
+| Automatic unban | 07:36:28 |
+| Successful SSH reconnection | 07:55:46 |
+
+The observed ban duration was approximately 600 seconds.
+
+### Administrative Recovery
+
+Direct access through the VirtualBox console was established when the remote SSH session became unresponsive.
+
+The Fail2Ban jail status and security logs were examined to investigate the disruption.
+
+After the ban expired, authorised SSH access was successfully restored without disabling Fail2Ban, UFW or SSH key-based authentication.
+
+### Final Validation Results
+
+| Security requirement | Result |
+|---|---|
+| Active Fail2Ban service | Passed |
+| Active SSH jail | Passed |
+| Runtime policy verification | Passed |
+| Authentication failure detection | Passed |
+| Security log correlation | Passed |
+| Simulated automatic banning | Passed |
+| Live automatic banning | Passed |
+| Automatic timed unbanning | Passed |
+| Emergency console recovery | Passed |
+| Authorised SSH reconnection | Passed |
+
+### Troubleshooting and Lessons Learned
+
+- Configuration verification alone does not establish security control effectiveness.
+- Connection refusal differs from authentication failure.
+- Simulated failures provide a safer method of testing ban thresholds.
+- VirtualBox NAT can present multiple host connections through the same source IP.
+- Repeated authentication failures may unintentionally block legitimate administrative access.
+- Alternative console access is important for administrative recovery.
+- Correlating SSH and Fail2Ban logs helps establish the sequence and cause of security events.
+
+### Validation Limitations
+
+Testing was performed exclusively within an authorised personal virtual laboratory.
+
+The simulated failure test validated automated ban decisions and timed unbanning, rather than genuine network traffic from the reserved test address.
+
+Live connection disruption, ban events and successful post-ban authentication were observed. However, the IP-specific firewall rule was not captured during an active ban.
+
+These events represent controlled security testing, not an actual external cyberattack.
+
+### Skills Demonstrated
+
+- Host-based intrusion prevention
+- SSH authentication monitoring
+- Linux security log analysis
+- Security event correlation
+- Automated security response
+- Security control validation
+- Administrative access recovery
+- Technical troubleshooting
+- Evidence-based security documentation
+
+**Assessment status: Completed.**
+
